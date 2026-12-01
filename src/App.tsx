@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { NavTab, SubMateriId } from './types';
+import React, { useState, useEffect, useCallback } from 'react';
+import { AdaptiveLearningState, NavTab, SubMateriId } from './types';
+import { getInitialAdaptiveState, saveAdaptiveState } from './utils/learningStore';
 import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { MateriView } from './components/MateriView';
@@ -12,6 +13,9 @@ import { FloatingControls } from './components/FloatingControls';
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [activeMateriId, setActiveMateriId] = useState<SubMateriId>('2.1');
+  const [adaptiveState, setAdaptiveState] = useState<AdaptiveLearningState>(() =>
+    getInitialAdaptiveState()
+  );
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('app_theme');
@@ -20,6 +24,18 @@ export default function App() {
     }
     return false;
   });
+
+  // Persist adaptive deep learning progress in localStorage
+  useEffect(() => {
+    saveAdaptiveState(adaptiveState);
+  }, [adaptiveState]);
+
+  const handleUpdateAdaptiveState = useCallback(
+    (updater: (prev: AdaptiveLearningState) => AdaptiveLearningState) => {
+      setAdaptiveState((prev) => updater(prev));
+    },
+    []
+  );
 
   // Sync dark mode class on document.documentElement
   useEffect(() => {
@@ -36,6 +52,11 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeTab]);
+
+  const handleOpenMateri = useCallback((id: SubMateriId) => {
+    setActiveMateriId(id);
+    setActiveTab('materi');
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
@@ -54,10 +75,9 @@ export default function App() {
         {activeTab === 'home' && (
           <HomeView
             onNavigateTab={setActiveTab}
-            onSelectMateri={(id) => {
-              setActiveMateriId(id);
-              setActiveTab('materi');
-            }}
+            onSelectMateri={handleOpenMateri}
+            adaptiveState={adaptiveState}
+            onUpdateState={handleUpdateAdaptiveState}
           />
         )}
 
@@ -65,16 +85,38 @@ export default function App() {
           <MateriView
             activeMateriId={activeMateriId}
             setActiveMateriId={setActiveMateriId}
+            adaptiveState={adaptiveState}
+            onUpdateState={handleUpdateAdaptiveState}
+            onNavigateTab={setActiveTab}
           />
         )}
 
-        {activeTab === 'kuis' && <KuisView />}
+        {activeTab === 'kuis' && (
+          <KuisView
+            adaptiveState={adaptiveState}
+            onUpdateState={handleUpdateAdaptiveState}
+            onOpenMateri={handleOpenMateri}
+            onNavigateTab={setActiveTab}
+          />
+        )}
 
-        {activeTab === 'game' && <GameView />}
+        {activeTab === 'game' && (
+          <GameView
+            adaptiveState={adaptiveState}
+            onUpdateState={handleUpdateAdaptiveState}
+          />
+        )}
 
         {activeTab === 'evaluasi' && <EvaluasiView />}
 
-        {activeTab === 'profil' && <ProfilGuruView />}
+        {activeTab === 'profil' && (
+          <ProfilGuruView
+            adaptiveState={adaptiveState}
+            onUpdateState={handleUpdateAdaptiveState}
+            onNavigateTab={setActiveTab}
+            onSelectMateri={handleOpenMateri}
+          />
+        )}
       </main>
 
       {/* Global Footer */}

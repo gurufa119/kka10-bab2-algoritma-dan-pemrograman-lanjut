@@ -8,9 +8,42 @@ export const MATERI_LIST: MateriItem[] = [
     subtitle: 'Konsep Fondasi, Logika Berpikir Komputasional, dan Format Penyajian Algoritma',
     tujuan: 'Murid mampu memahami, mengingat, dan menerapkan algoritma dasar dalam pemecahan masalah nyata maupun pemrograman.',
     indikator: [
-      '(a) Memahami bentuk dan format penyajian algoritma dasar (Uraian Naratif, Pseudocode, Tabel IPO, dan Flowchart).',
-      '(b) Menganalisis dan menyusun algoritma sistematis untuk aktivitas kontekstual sehari-hari.'
+      '(a) Memahami bentuk dan format penyajian algoritma dasar (Uraian Naratif, Pseudocode, Tabel IPO, dan Flowchart).'
     ],
+    pemantik: {
+      konteks: 'Bayangkan pagi ini kamu bangun pukul 06.30, sementara gerbang SMA Negeri 1 Kersana ditutup pukul 07.00. Kamu harus memilih antara sarapan cepat atau tidak, memakai sepatu, mengecek apakah sepeda bisa dipakai atau harus berjalan cepat.',
+      pertanyaan: 'Mengapa dua siswa dengan jarak rumah yang sama bisa tiba di sekolah dengan waktu dan kondisi berbeda? Apa peranan urutan langkah dan keputusan dalam situasi tersebut?',
+      petunjukBerpikir: 'Pikirkan bagaimana urutan kegiatan yang logis, syarat yang jelas (tidak membingungkan), dan keputusan bercabang memengaruhi keberhasilan mencapai tujuan sebelum batas waktu.'
+    },
+    penerapanNyata: [
+      'Menyusun resep masakan dengan takaran dan urutan langkah yang pasti agar rasanya konsisten.',
+      'Menentukan rute berangkat sekolah tercepat berdasarkan kondisi cuaca dan ketersediaan kendaraan.',
+      'Prosedur operasional standar (SOP) perakitan perangkat keras atau penggunaan laboratorium komputer.'
+    ],
+    penerapanPemrograman: [
+      'Merancang Tabel Input-Proses-Output (IPO) sebelum menulis program kalkulator nilai rapor.',
+      'Menulis pseudocode sistem kasir otomatis untuk menghitung diskon belanja pelanggan.',
+      'Memetakan logika aplikasi presensi digital siswa sebelum mengimplementasikannya ke kode Python.'
+    ],
+    rangkumanPoin: [
+      'Algoritma harus memiliki Input jelas, Proses terdefinisi (definiteness), langkah terbatas (finiteness), dan Output valid.',
+      'Empat bentuk penyajian algoritma dasar: Uraian Naratif, Pseudocode, Tabel IPO, dan Flowchart.',
+      'Tabel IPO memisahkan komponen data masukan (Input), rumus/operasi (Proses), dan hasil (Output).',
+      'Pseudocode mempermudah penerjemahan logika manusia ke berbagai bahasa pemrograman tanpa terikat sintaks kaku.'
+    ],
+    conceptCheck: {
+      id: 'cc-2.1',
+      pertanyaan: 'Sebuah langkah algoritma bertuliskan: "Tambahkan garam secukupnya lalu aduk sebentar hingga kira-kira pas." Mengapa instruksi ini kurang memenuhi syarat algoritma komputer yang baik?',
+      pilihan: [
+        'Karena menggunakan bahasa Indonesia, bukan bahasa Inggris',
+        'Karena melanggar prinsip definiteness (ambigu: ukuran "secukupnya" dan "sebentar" tidak pasti)',
+        'Karena tidak memiliki gambar flowchart',
+        'Karena terlalu pendek jumlah katanya'
+      ],
+      kunci: 1,
+      umpanBalikBenar: 'Tepat! Komputer tidak bisa menebak arti "secukupnya" atau "kira-kira pas". Setiap langkah algoritma wajib terukur dan tidak ambigu (definiteness).',
+      umpanBalikSalah: 'Perhatikan syarat algoritma: definiteness berarti setiap langkah harus jelas dan terukur pasti. Kata "secukupnya" dan "sebentar" bersifat subjektif/ambigu sehingga komputer tidak dapat mengeksekusinya secara konsisten.'
+    },
     materiContent: {
       ringkasan: 'Algoritma merupakan rangkaian langkah-langkah logis yang disusun secara sistematis untuk menyelesaikan masalah atau mencapai tujuan tertentu. Konsep ini merupakan fondasi utama sebelum melangkah ke pemrograman berbasis teks, perbandingan efisiensi algoritma, dan debugging.',
       subSections: [
@@ -40,6 +73,8 @@ export const MATERI_LIST: MateriItem[] = [
     latihanSoal: [
       {
         id: 1,
+        level: 'Dasar',
+        kompetensi: ['Literasi', 'Konseptual'],
         soal: 'Di bawah ini manakah pernyataan yang BENAR mengenai perbedaan mendasar antara pseudocode dan kode program nyata (seperti C/Python)?',
         pilihan: [
           'Pseudocode hanya bisa dijalankan langsung oleh compiler GCC.',
@@ -49,10 +84,13 @@ export const MATERI_LIST: MateriItem[] = [
           'Pseudocode dan kode program sama persis dan tidak ada perbedaan.'
         ],
         kunci: 1,
+        feedbackSalah: 'Ingat! Pseudocode berasal dari kata "pseudo" (semu) + "code" (kode). Jadi bukan kode mesin yang bisa langsung di-compile, melainkan jembatan logika agar manusia mudah menerjemahkannya ke bahasa apa pun.',
         pembahasan: 'Pseudocode adalah deskripsi tingkat tinggi informal dari algoritma pemrograman komputer yang menggunakan konvensi struktural bahasa pemrograman, tetapi ditujukan untuk dibaca oleh manusia dan bukan untuk dieksekusi langsung oleh mesin compiler.'
       },
       {
         id: 2,
+        level: 'Menengah',
+        kompetensi: ['Numerasi'],
         soal: 'Pada penyajian algoritma tabel Input-Proses-Output (IPO) untuk menghitung keliling lingkaran dengan rumus $K = 2 \\times \\pi \\times r$, elemen yang bertindak sebagai INPUT adalah...',
         pilihan: [
           'Keliling Lingkaran (K)',
@@ -62,7 +100,24 @@ export const MATERI_LIST: MateriItem[] = [
           'Perintah cetak print()'
         ],
         kunci: 2,
+        feedbackSalah: 'Pisahkan variabel masukan dari luar dan hasil hitungan! Nilai K didapat setelah perhitungan selesai (Output), sedangkan operasi perkalian adalah Proses.',
         pembahasan: 'Dalam rumus $K = 2 \\times \\pi \\times r$, data yang harus dimasukkan oleh user dari luar adalah nilai jari-jari ($r$), sedangkan angka 2 dan $\\pi$ merupakan konstanta/proses hitung, dan $K$ adalah output akhir.'
+      },
+      {
+        id: 3,
+        level: 'Lanjut',
+        kompetensi: ['HOTS C5', 'Literasi'],
+        soal: 'Dua siswa merancang algoritma menghitung rata-rata 3 nilai ujian. Algoritma Rina langsung menulis: "1) Hitung hasil = nilai1 + nilai2 + nilai3 / 3, 2) Cetak hasil". Algoritma Dodi menulis: "1) Input n1, n2, n3; 2) jumlah = n1 + n2 + n3; 3) rata = jumlah / 3; 4) Output rata". Evaluasi manakah yang paling tepat?',
+        pilihan: [
+          'Algoritma Rina lebih baik karena lebih singkat satu baris',
+          'Kedua algoritma menghasilkan angka rata-rata yang identik untuk nilai 80, 90, 70',
+          'Algoritma Dodi tepat karena memisahkan Input-Proses-Output dan menghindari kesalahan prioritas pembagian dibanding penjumlahan pada algoritma Rina',
+          'Algoritma Dodi salah karena membutuhkan dua variabel proses',
+          'Algoritma Rina hanya cocok untuk angka ganjil'
+        ],
+        kunci: 2,
+        feedbackSalah: 'Coba uji dengan angka 80, 90, 70! Pada rumus Rina, pembagian nilai3 / 3 dikerjakan lebih dulu sehingga 80 + 90 + (70/3) = 193,3 (salah besar!), padahal rata-rata yang benar adalah 80.',
+        pembahasan: 'Secara HOTS evaluasi (C5), algoritma Rina memiliki dua kelemahan kritis: (1) tidak mendefinisikan langkah Input terlebih dahulu, dan (2) salah urutan operasi matematis karena tanpa tanda kurung. Algoritma Dodi mengikuti struktur IPO yang valid dan menghasilkan perhitungan akurat.'
       }
     ]
   },
@@ -77,6 +132,40 @@ export const MATERI_LIST: MateriItem[] = [
       '(b) Menganalisis dan mengimplementasikan Logika Seleksi / Percabangan (Selection logic).',
       '(c) Menganalisis dan mengimplementasikan Logika Perulangan (Iteration / Looping logic).'
     ],
+    pemantik: {
+      konteks: 'Perhatikan mesin ATM atau gerbang parkir otomatis di sekitar kita. Saat menempelkan kartu, sistem mengecek apakah saldo cukup (Ya/Tidak), lalu membuka palang, dan mengulangi proses pemeriksaan yang sama untuk kendaraan berikutnya.',
+      pertanyaan: 'Bagaimana seorang perancang sistem memastikan tidak ada kendaraan yang lolos tanpa diperiksa dan instruksi tetap berjalan berurutan meski terdapat banyak kondisi?',
+      petunjukBerpikir: 'Identifikasi bagian mana yang berurutan satu arah (sequence), bagian mana yang bercabang Ya/Tidak (selection), dan bagian mana yang berputar kembali ke awal (looping).'
+    },
+    penerapanNyata: [
+      'Alur pelayanan loket puskesmas (Sequence: daftar → periksa → ambil obat).',
+      'Penentuan kelulusan KKM atau pemilihan rute alternatif saat jalan macet (Selection).',
+      'Proses menyikat gigi atau menyalin 30 daftar absen siswa satu per satu hingga selesai (Iteration).'
+    ],
+    penerapanPemrograman: [
+      'Pipeline perhitungan gaji/nilai berurutan (Input → Hitung → Tampilkan).',
+      'Struktur IF-ELSE untuk validasi login atau penentuan predikat nilai.',
+      'Perulangan FOR/WHILE untuk memproses seluruh data transaksi tanpa menulis kode berulang.'
+    ],
+    rangkumanPoin: [
+      'Flowchart memakai simbol baku ISO: Oval (Terminator), Jajar Genjang (I/O), Persegi Panjang (Proses), Belah Ketupat (Decision), dan Panah (Flowline).',
+      'Logika Urutan (Sequence) mengeksekusi langkah satu per satu tanpa cabang.',
+      'Logika Seleksi (Selection) memiliki simbol Decision dengan 1 jalur masuk dan minimal 2 jalur keluar (Ya/Tidak).',
+      'Logika Perulangan (Looping) mengalirkan garis panah kembali ke langkah sebelumnya selama kondisi loop terpenuhi.'
+    ],
+    conceptCheck: {
+      id: 'cc-2.2',
+      pertanyaan: 'Mengapa simbol Belah Ketupat (Decision) pada flowchart selalu membutuhkan minimal dua panah keluar (misal "Ya" dan "Tidak")?',
+      pilihan: [
+        'Agar diagram terlihat simetris dan indah',
+        'Karena Decision mengevaluasi pernyataan bernilai benar/salah sehingga alur eksekusi harus menentukan jalur ketika syarat terpenuhi maupun ketika syarat tidak terpenuhi',
+        'Karena aturan wajib menggambar dua proses sekaligus',
+        'Supaya program selalu melakukan looping tanpa henti'
+      ],
+      kunci: 1,
+      umpanBalikBenar: 'Benar sekali! Setiap pertanyaan kondisi memiliki dua kemungkinan hasil logika boolean (True/Ya atau False/Tidak), sehingga program tidak boleh buntu.',
+      umpanBalikSalah: 'Bayangkan jika kondisi "Nilai >= 75?" bernilai Tidak, tetapi tidak ada panah keluar "Tidak". Program akan kehilangan arah eksekusi. Decision selalu menguji boolean True/False.'
+    },
     materiContent: {
       ringkasan: 'Logika pemrograman berasal dari bahasa Yunani "logos" (ilmu berpikir). Logika pemrograman adalah landasan utama untuk menentukan alur kerja instruksi komputer. Tiga struktur dasar logika pemrograman adalah urutan (sequence), seleksi/percabangan (selection), dan perulangan (looping/iteration).',
       subSections: [
@@ -107,6 +196,8 @@ export const MATERI_LIST: MateriItem[] = [
     latihanSoal: [
       {
         id: 1,
+        level: 'Dasar',
+        kompetensi: ['Literasi'],
         soal: 'Sebuah flowchart memiliki simbol belah ketupat berisi teks "Counter <= 10". Jika saat eksekusi nilai counter adalah 11, maka alur yang akan dipilih adalah...',
         pilihan: [
           'Jalur Ya (True) menuju output cetak nilai counter',
@@ -116,10 +207,13 @@ export const MATERI_LIST: MateriItem[] = [
           'Kembali ke simbol Start'
         ],
         kunci: 1,
+        feedbackSalah: 'Evaluasi pertidaksamaan 11 <= 10 terlebih dahulu. Apakah 11 lebih kecil atau sama dengan 10? Tentu bernilai Salah (False), sehingga keluar dari blok loop.',
         pembahasan: 'Kondisi "Counter <= 10" dievaluasi dengan nilai 11. Karena 11 <= 10 bernilai False (Tidak), maka aliran eksekusi keluar dari siklus perulangan menuju langkah berikutnya (End).'
       },
       {
         id: 2,
+        level: 'Menengah',
+        kompetensi: ['Literasi', 'HOTS C4'],
         soal: 'Pada aktivitas analisis kalimat AP-K10-06, jika kalimat yang diuji adalah "Tolong tutup jendela itu!", hasil klasifikasi algoritma flowchart yang benar adalah...',
         pilihan: [
           'Kalimat Tanya karena mengandung kata tolong',
@@ -129,7 +223,24 @@ export const MATERI_LIST: MateriItem[] = [
           'Kalimat Majemuk Setara'
         ],
         kunci: 2,
+        feedbackSalah: 'Telusuri dari Decision 1: Apakah berakhiran tanda tanya (?) -> Tidak. Masuk ke Decision 2: Apakah ada tanda seru (!) atau kata kerja perintah -> Ya!',
         pembahasan: 'Berdasarkan logika pohon klasifikasi: Kalimat tidak berakhiran tanda tanya (?), kemudian dicek apakah memiliki tanda seru (!) atau kata perintah. Karena berakhiran tanda seru (!), alur mengarah ke "Kalimat Perintah".'
+      },
+      {
+        id: 3,
+        level: 'Lanjut',
+        kompetensi: ['Numerasi', 'HOTS C4'],
+        soal: 'Sebuah flowchart looping dimulai dengan $i = 1$ dan total $= 0$. Di dalam loop dengan syarat $i \\le 4$, dilakukan proses: $\\text{total} = \\text{total} + i$, lalu $i = i + 1$. Jika alur panah keliru dihubungkan kembali ke kotak inisialisasi $i = 1$ (bukan ke Decision $i \\le 4$), apa dampak yang terjadi?',
+        pilihan: [
+          'Output langsung mencetak total = 10 dan berhenti',
+          'Nilai total menjadi 4 lalu program berhenti',
+          'Terjadi Infinite Loop (perulangan tak berujung) karena nilai i selalu direset kembali menjadi 1',
+          'Simbol Decision berubah menjadi simbol Proses',
+          'Program tidak dapat dijalankan sama sekali'
+        ],
+        kunci: 2,
+        feedbackSalah: 'Ikuti panah langkah per langkah: jika panah kembali ke kotak i = 1, maka setiap putaran i selalu diulang dari 1 lagi, sehingga syarat i <= 4 akan selalu True selamanya.',
+        pembahasan: 'Analisis C4: Arah panah loop (flowline) harus kembali tepat ke titik pemeriksaan kondisi (atau sebelum blok loop), BUKAN ke langkah inisialisasi awal $i = 1$. Jika kembali ke inisialisasi, variabel penghitung selalu ter-reset sehingga kondisi berhenti $i > 4$ tidak pernah tercapai (Infinite Loop).'
       }
     ]
   },
@@ -148,6 +259,41 @@ export const MATERI_LIST: MateriItem[] = [
       '(f) Mengimplementasikan Algoritma Rule-Based dalam pemecahan masalah.',
       '(g) Memahami dan menerapkan Algoritma Machine Learning (Decision Tree, Linear Regression, K-Means Clustering, dan Naive Bayes).'
     ],
+    pemantik: {
+      konteks: 'Bayangkan daftar nilai 36 siswa kelas X-3 di e-Rapor, fitur pencarian kontak di HP yang langsung muncul dalam sekejap, hingga aplikasi musik yang tiba-tiba tahu lagu favoritmu.',
+      pertanyaan: 'Bagaimana komputer menyimpan ratusan data sekaligus dalam satu nama, menemukannya tanpa mengecek satu per satu, dan bahkan "belajar" mengenali pola preferensimu?',
+      petunjukBerpikir: 'Semua itu bertumpu pada struktur penyimpanan terindeks (Array), logika bercabang & berulang dua tingkat, algoritma pencarian & pengurutan efisien, serta Machine Learning!'
+    },
+    penerapanNyata: [
+      'Loker bernomor urut mulai dari 0 untuk menyimpan nilai ujian satu kelas (Array).',
+      'Mencari kata di kamus cetak dengan langsung membuka halaman tengah (Binary Search).',
+      'Mengurutkan kartu remi di tangan dengan menyisipkannya satu per satu (Insertion Sort) serta deteksi filter spam email otomatis (Naive Bayes).'
+    ],
+    penerapanPemrograman: [
+      'Nested Loop untuk memproses tabel matriks 2 dimensi atau gambar beresolusi piksel.',
+      'Sistem pakar skrining awal kesehatan atau rekomendasi jurusan berbasis aturan IF-THEN (Rule-Based).',
+      'Prediksi harga & berat badan (Linear Regression) serta segmentasi pengguna (K-Means Clustering) pada Python Scikit-Learn.'
+    ],
+    rangkumanPoin: [
+      'Array menyimpan banyak elemen bertipe seragam dalam satu variabel dengan indeks dimulai dari 0.',
+      'Nested If mengecek syarat berjenjang; Nested Loop mengeksekusi (putaran luar × putaran dalam) kali.',
+      'Binary Search jauh lebih cepat dari Sequential Search (O(log N) vs O(N)), namun mewajibkan data sudah terurut.',
+      'Selection Sort melakukan swap lebih sedikit daripada pergeseran Insertion Sort.',
+      'Rule-Based mengandalkan aturan eksplisit manusia, sedangkan Machine Learning (Decision Tree, Regresi Linear, K-Means, Naive Bayes) menemukan pola matematis dari data.'
+    ],
+    conceptCheck: {
+      id: 'cc-2.3',
+      pertanyaan: 'Kamu diminta mencari NIS seorang siswa di antara 1.000 data NIS yang masih acak (belum diurutkan), dan pencarian hanya dilakukan SEKALI saja. Manakah yang lebih masuk akal?',
+      pilihan: [
+        'Langsung jalankan Binary Search pada data acak tersebut',
+        'Gunakan Sequential Search karena data belum terurut dan hanya dicari satu kali',
+        'Gunakan Linear Regression terlebih dahulu',
+        'Hapus separuh data agar lebih ringan'
+      ],
+      kunci: 1,
+      umpanBalikBenar: 'Cerdas! Binary Search akan gagal pada data acak. Jika hanya dicari sekali, mengurutkan 1.000 data dahulu justru memakan lebih banyak langkah daripada Sequential Search.',
+      umpanBalikSalah: 'Hati-hati dengan syarat mutlak Binary Search: data WAJIB sudah terurut! Jika Binary Search dijalankan pada data acak, ia bisa menyimpulkan data tidak ditemukan padahal sebenarnya ada.'
+    },
     materiContent: {
       ringkasan: 'Subbab ini membahas algoritma terstruktur tingkat lanjut mulai dari penyimpanan data dalam array, logika nested if dan loop bersarang, algoritma dasar pencarian & pengurutan, hingga dasar kecerdasan buatan (Rule Based & Pembelajaran Mesin: Regresi Linear, K-Means, dan Naive Bayes).',
       subSections: [
@@ -197,6 +343,8 @@ export const MATERI_LIST: MateriItem[] = [
     latihanSoal: [
       {
         id: 1,
+        level: 'Dasar',
+        kompetensi: ['Numerasi'],
         soal: 'Pada algoritma regresi linear dengan model $Y = -59.6 + 0.7X$, berapakah prediksi berat badan siswa yang memiliki tinggi badan $X = 160\\text{ cm}$?',
         pilihan: [
           '50.0 kg',
@@ -206,10 +354,13 @@ export const MATERI_LIST: MateriItem[] = [
           '62.9 kg'
         ],
         kunci: 1,
+        feedbackSalah: 'Hitung perkalian 0.7 × 160 = 112 terlebih dahulu, kemudian hitung -59.6 + 112.',
         pembahasan: 'Substitusi $X=160$: $Y = -59.6 + 0.7(160) = -59.6 + 112 = 52.4\\text{ kg}$. Nilai ini tepat sama dengan rata-rata berat badan $\\bar{Y}$ pada sampel data.'
       },
       {
         id: 2,
+        level: 'Menengah',
+        kompetensi: ['Numerasi', 'HOTS C4'],
         soal: 'Jika terdapat 128 data angka yang sudah terurut rapi, berapa jumlah maksimal perbandingan yang dibutuhkan oleh algoritma Binary Search untuk menemukan angka target?',
         pilihan: [
           '128 kali',
@@ -219,20 +370,24 @@ export const MATERI_LIST: MateriItem[] = [
           '32 kali'
         ],
         kunci: 2,
+        feedbackSalah: 'Binary Search membagi ukuran data menjadi dua setiap satu perbandingan: 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1. Hitung berapa kali pembagian terjadi!',
         pembahasan: 'Kompleksitas binary search adalah $\\lceil \\log_2(N) \\rceil$. Karena $2^7 = 128$, maka binary search hanya memerlukan maksimal 7 kali pembagian/perbandingan.'
       },
       {
         id: 3,
-        soal: 'Simpul paling awal (titik awal pertanyaan pertama) pada pohon keputusan (Decision Tree) disebut sebagai...',
+        level: 'Lanjut',
+        kompetensi: ['HOTS C5', 'Literasi'],
+        soal: 'Sebuah toko online memiliki ratusan ribu variasi ulasan kalimat pelanggan yang selalu berubah gaya bahasanya setiap minggu. Jika tim developer membandingkan pendekatan Rule-Based vs Machine Learning (Naive Bayes) untuk mengklasifikasikan sentimen positif/negatif otomatis, alasan paling tepat memilih Machine Learning adalah...',
         pilihan: [
-          'Leaf Node',
-          'Decision Node',
-          'Root Node',
-          'Branch Node',
-          'Split Node'
+          'Rule-Based tidak memiliki struktur IF-ELSE sama sekali',
+          'Menulis jutaan aturan kata satu per satu secara manual dengan Rule-Based terlalu kaku dan sulit beradaptasi dengan variasi bahasa baru, sedangkan Machine Learning mempelajari pola kata langsung dari dataset berlabel',
+          'Machine Learning tidak membutuhkan data sama sekali',
+          'Naive Bayes mengurutkan ulasan secara alfabetis terlebih dahulu',
+          'Rule-Based hanya bisa berjalan di komputer tanpa internet'
         ],
-        kunci: 2,
-        pembahasan: 'Root Node adalah simpul akar yang terletak paling awal dari pohon keputusan, tempat dimulainya evaluasi pertanyaan pertama sebelum bercabang ke decision node lainnya hingga mencapai leaf node.'
+        kunci: 1,
+        feedbackSalah: 'Pertimbangkan fleksibilitas menghadapi data baru yang sangat beragam: apakah mungkin menulis aturan manual untuk setiap variasi kalimat manusia yang terus berubah?',
+        pembahasan: 'Evaluasi (C5): Rule-Based sangat akurat untuk aturan baku dan pasti (seperti kriteria kelulusan), tetapi tidak skalabel untuk pola kompleks yang berubah dinamis seperti bahasa alami manusia. Machine Learning mempelajari pola probabilitas secara otomatis dari data.'
       }
     ]
   },
@@ -243,10 +398,43 @@ export const MATERI_LIST: MateriItem[] = [
     subtitle: 'Tahapan Eksekusi, Karakteristik Tekstual vs Visual, & Tool Praktikum Cloud',
     tujuan: 'Murid mampu memahami konsep pemrograman teks, membedakan pemrograman tekstual dan visual, serta menggunakan tool pemrograman teks modern.',
     indikator: [
-      '(a) Memahami konsep pemrograman teks dan 4 siklus eksekusinya (Source Code -> Compiler -> Execute -> Output).',
-      '(b) Membedakan pemrograman tekstual dengan pemrograman visual berbasis blok.',
-      '(c) Menggunakan tool pemrograman teks daring seperti Google Colab dan OnlineGDB.'
+      '(a) Memahami konsep pemrograman teks dan 4 siklus eksekusinya serta perbedaannya dengan pemrograman visual.',
+      '(b) Menggunakan tool pemrograman teks daring seperti Google Colab dan OnlineGDB.'
     ],
+    pemantik: {
+      konteks: 'Saat SMP kalian mungkin pernah menyusun blok warna-warni di Scratch. Namun mengapa aplikasi besar seperti Instagram, mesin pencarian Google, hingga AI modern ditulis dalam jutaan baris kode teks, bukan blok?',
+      pertanyaan: 'Apa keterbatasan pemrograman blok saat menghadapi proyek kompleks, dan bagaimana laptop/HP sekolah yang spesifikasinya standar tetap bisa menjalankan kode Python untuk AI?',
+      petunjukBerpikir: 'Bandingkan fleksibilitas penulisan teks dan pemanfaatan platform komputasi awan (cloud) seperti Google Colab dan OnlineGDB.'
+    },
+    penerapanNyata: [
+      'Menulis dokumen formal dengan aturan ejaan baku seperti menyusun kode sumber.',
+      'Mengakses aplikasi cloud di browser tanpa perlu menginstal aplikasi berat di perangkat HP atau komputer lab.',
+      'Kolaborasi berbagi link notebook kode antara siswa dan guru layaknya berbagi Google Docs.'
+    ],
+    penerapanPemrograman: [
+      'Mengubah rancangan algoritma/flowchart menjadi file `.py`, `.c`, atau `.java`.',
+      'Menggunakan Google Colab untuk menganalisis data Regresi Linear dan K-Means secara interaktif per sel (cell).',
+      'Menggunakan OnlineGDB untuk mengompilasi kode Bahasa C atau Java langsung dari peramban.'
+    ],
+    rangkumanPoin: [
+      'Siklus kerja pemrograman teks terdiri dari 4 tahap berurutan: Source Code → Compiler/Interpreter → Execute → Output.',
+      'Pemrograman tekstual lebih fleksibel dan menjadi standar industri dibanding pemrograman visual blok (Scratch/Blockly).',
+      'Google Colab unggul untuk Python, sains data, dan Machine Learning berbasis cloud (`.ipynb`).',
+      'OnlineGDB unggul sebagai compiler & debugger daring multi-bahasa (C, C++, Java, Python).'
+    ],
+    conceptCheck: {
+      id: 'cc-2.4',
+      pertanyaan: 'Prosesor komputer pada dasarnya hanya mengerti sinyal biner (0 dan 1). Lalu bagaimana teks berbahasa Inggris seperti `print("Halo")` dapat dipahami dan dijalankan oleh komputer?',
+      pilihan: [
+        'Monitor mengubah huruf teks langsung menjadi listrik tanpa perantara',
+        'Compiler atau Interpreter menerjemahkan source code manusia ke instruksi mesin sebelum/saat dieksekusi',
+        'Harddisk menebak maksud kode berdasarkan nama filenya',
+        'Keyboard secara otomatis mengirimkan kode biner Python'
+      ],
+      kunci: 1,
+      umpanBalikBenar: 'Tepat! Tanpa Compiler atau Interpreter, baris teks source code hanyalah teks biasa yang tidak dapat dipahami oleh prosesor.',
+      umpanBalikSalah: 'Ingat siklus 4 tahap: Source Code → Compiler/Interpreter → Execute → Output. Tahap penerjemahan sangat penting karena CPU tidak mengerti teks bahasa manusia secara langsung.'
+    },
     materiContent: {
       ringkasan: 'Pemrograman teks adalah proses menulis instruksi komputer secara manual dalam bentuk baris teks kode mengikuti sintaks bahasa tertentu. Pemrograman ini menawarkan fleksibilitas penuh untuk membangun perangkat lunak modern, kecerdasan buatan, dan komputasi ilmiah.',
       subSections: [
@@ -277,6 +465,8 @@ export const MATERI_LIST: MateriItem[] = [
     latihanSoal: [
       {
         id: 1,
+        level: 'Dasar',
+        kompetensi: ['Konseptual', 'Literasi'],
         soal: 'Perangkat lunak khusus yang bertugas menerjemahkan kode sumber (source code) yang ditulis manusia menjadi kode mesin yang dapat dipahami komputer adalah...',
         pilihan: [
           'Terminal Emulator',
@@ -286,10 +476,13 @@ export const MATERI_LIST: MateriItem[] = [
           'Operating System'
         ],
         kunci: 1,
+        feedbackSalah: 'Bedakan antara tempat menulis/menampilkan teks (editor/terminal) dengan program penerjemah source code ke kode mesin (Compiler/Interpreter).',
         pembahasan: 'Compiler adalah program komputer yang menerjemahkan kode sumber yang ditulis dalam bahasa pemrograman tingkat tinggi menjadi bahasa mesin atau kode objek biner.'
       },
       {
         id: 2,
+        level: 'Menengah',
+        kompetensi: ['Literasi'],
         soal: 'Manakah kelebihan utama Google Colab yang paling menunjang pembelajaran koding kecerdasan artifisial bagi siswa di sekolah?',
         pilihan: [
           'Hanya dapat berjalan jika memiliki komputer berspesifikasi gaming tinggi',
@@ -299,7 +492,24 @@ export const MATERI_LIST: MateriItem[] = [
           'Tidak dapat menyimpan file ke Google Drive'
         ],
         kunci: 1,
+        feedbackSalah: 'Google Colab dijalankan di server cloud Google melalui browser (Chrome/Edge), sangat ringan di laptop/HP dan sudah dilengkapi library Python Machine Learning.',
         pembahasan: 'Google Colab berbasis cloud browser sehingga dapat diakses siswa dari perangkat apa saja tanpa repot menginstal Python lokal, serta sudah pre-installed pustaka sains data dan machine learning populer.'
+      },
+      {
+        id: 3,
+        level: 'Lanjut',
+        kompetensi: ['HOTS C5', 'Literasi'],
+        soal: 'Seorang guru ingin melaksanakan praktikum membandingkan program bahasa C (memerlukan kompilasi GCC) dan eksperimen Machine Learning Python menggunakan Scikit-Learn pada komputer laboratorium yang dilarang menginstal software tambahan. Kombinasi pemilihan tool terbaik adalah...',
+        pilihan: [
+          'Scratch untuk bahasa C dan Microsoft Word untuk Machine Learning',
+          'OnlineGDB untuk mengompilasi & men-debug bahasa C, serta Google Colab untuk menjalankan notebook eksperimen Python Scikit-Learn',
+          'Kalkulator Windows untuk bahasa C dan Paint untuk Scikit-Learn',
+          'Google Colab untuk bahasa C offline dan Scratch untuk Python',
+          'Notepad biasa untuk keduanya tanpa browser'
+        ],
+        kunci: 1,
+        feedbackSalah: 'Cocokkan karakteristik masing-masing tool: Google Colab khusus Python notebook berbasis cloud, sedangkan OnlineGDB mendukung kompilasi multi-bahasa termasuk C dan Java langsung di browser.',
+        pembahasan: 'Evaluasi C5: Karena komputer laboratorium tidak mengizinkan instalasi lokal, kedua tool berbasis web menjadi solusi tepat—OnlineGDB menyediakan compiler C/Java online dengan debugger, sementara Google Colab menyediakan lingkungan Jupyter Notebook dengan Scikit-Learn terpasang.'
       }
     ]
   },
@@ -314,6 +524,40 @@ export const MATERI_LIST: MateriItem[] = [
       '(b) Memahami dan menerapkan sintaks pemrograman Python.',
       '(c) Memahami dan menerapkan sintaks pemrograman Java.'
     ],
+    pemantik: {
+      konteks: 'Sama seperti bahasa Indonesia, Inggris, dan Jawa memiliki kata sapaan yang berbeda untuk maksud yang sama, bahasa pemrograman C, Python, dan Java pun memiliki aturan penulisan (sintaks) berbeda untuk mencetak kalimat "Halo, dunia!".',
+      pertanyaan: 'Mengapa Python hanya butuh 1 baris `print("Halo")`, sedangkan bahasa C dan Java membutuhkan struktur pembungkus tambahan seperti `main()` atau `class` dan titik koma `;`?',
+      petunjukBerpikir: 'Bandingkan paradigma masing-masing bahasa (prosedural pada C, skrip ringkas pada Python, berorientasi objek ketat pada Java) serta cara tiap bahasa memisahkan blok instruksi.'
+    },
+    penerapanNyata: [
+      'Mengikuti kaidah EYD saat menulis surat resmi (analogi titik koma `;` dan tanda kurung kurawal `{}` pada C/Java).',
+      'Menyusun daftar berpoin dengan menjorokkan baris ke dalam (analogi indentasi wajib pada Python).',
+      'Memastikan tipe satuan cocok sebelum menjumlahkan data seperti mengonversi teks menjadi angka dengan `int()`.'
+    ],
+    penerapanPemrograman: [
+      'Menulis program perhitungan bidang datar dan konversi tahun lahir di Python.',
+      'Membaca dan menerjemahkan kode dasar antar bahasa C, Python, dan Java.',
+      'Menerapkan penamaan variabel yang sah (`snake_case`, `camelCase`, case-sensitive) dan type casting yang aman.'
+    ],
+    rangkumanPoin: [
+      'Bahasa C memerlukan `#include <stdio.h>`, fungsi `int main()`, `printf()`, dan wajib diakhiri titik koma (;).',
+      'Bahasa Python ringkas tanpa `;` dan tanpa `main()` wajib, menggunakan `input()`, `print()`, `#` komentar, serta indentasi untuk blok kode.',
+      'Bahasa Java bersifat OOP penuh: kode wajib berada di dalam `class` yang sesuai nama file, dengan titik masuk `public static void main(String[] args)` dan `System.out.println()`.',
+      'Aturan penamaan variabel di ketiganya: case-sensitive, tidak boleh diawali angka, dan tanpa spasi.'
+    ],
+    conceptCheck: {
+      id: 'cc-2.5',
+      pertanyaan: 'Di Python, kode `umur = input("Umur: ")` kemudian `tahun = 2025 - umur` sering menimbulkan error bagi pemula. Mengapa demikian?',
+      pilihan: [
+        'Karena fungsi input() belum diberi tanda titik koma (;)',
+        'Karena input() selalu menghasilkan tipe data String (teks), sehingga harus dikonversi memakai int() sebelum dikurangi angka 2025',
+        'Karena angka 2025 terlalu besar untuk Python',
+        'Karena variabel tidak boleh diberi nama "tahun"'
+      ],
+      kunci: 1,
+      umpanBalikBenar: 'Tepat! Apa pun yang diketik pengguna lewat `input()` dianggap teks (`str`), misalnya `"16"`. Angka `2025` tidak bisa dikurangi teks `"16"` sebelum diubah ke `int("16")`.',
+      umpanBalikSalah: 'Ingat sifat fungsi `input()` di Python: nilai kembaliannya SELALU string/teks! Untuk berhitung aritmatika, bungkus dengan `int(input(...))`.'
+    },
     materiContent: {
       ringkasan: 'Sintaks adalah aturan tata bahasa yang mengatur kombinasi simbol dan kata kunci agar instruksi dimengerti oleh komputer. Setiap bahasa memiliki karakteristik sintaks yang khas: bahasa C berorientasi prosedural tingkat menengah, Python berfokus pada kesederhanaan dan keterbacaan, sedangkan Java menganut paradigma berorientasi objek yang kuat.',
       subSections: [
@@ -344,6 +588,8 @@ export const MATERI_LIST: MateriItem[] = [
     latihanSoal: [
       {
         id: 1,
+        level: 'Dasar',
+        kompetensi: ['Numerasi', 'Literasi'],
         soal: 'Perhatikan potongan baris kode Python berikut:\n```python\na = "10"\nb = 5\nhasil = int(a) + b\n```\nBerapakah tipe data dan nilai akhir dari variabel `hasil`?',
         pilihan: [
           'String bernilai "105"',
@@ -353,10 +599,13 @@ export const MATERI_LIST: MateriItem[] = [
           'Boolean bernilai True'
         ],
         kunci: 1,
+        feedbackSalah: 'Fungsi `int("10")` mengubah teks `"10"` menjadi bilangan bulat 10, sehingga operasi `+` bukan penggabungan teks melainkan penjumlahan aritmatika biasa.',
         pembahasan: 'Fungsi int("10") mengubah nilai string "10" menjadi bilangan bulat 10. Kemudian 10 + 5 menghasilkan integer 15.'
       },
       {
         id: 2,
+        level: 'Menengah',
+        kompetensi: ['Literasi'],
         soal: 'Manakah penulisan nama variabel yang VALID menurut aturan bahasa pemrograman C, Python, dan Java?',
         pilihan: [
           '2total_nilai',
@@ -366,7 +615,24 @@ export const MATERI_LIST: MateriItem[] = [
           'total#poin'
         ],
         kunci: 2,
+        feedbackSalah: 'Periksa syarat identifer: dilarang diawali angka (`2total`), dilarang pakai spasi, tanda minus (`-`), ataupun simbol spesial (`#`). Hanya huruf, angka (tidak di depan), dan garis bawah `_` yang aman!',
         pembahasan: 'Aturan penamaan variabel: tidak boleh diawali angka, tidak boleh mengandung spasi atau karakter khusus seperti tanda hubung (-) atau pagar (#). Penggunaan underscore (nilai_siswa_akhir) adalah bentuk yang sah (snake_case).'
+      },
+      {
+        id: 3,
+        level: 'Lanjut',
+        kompetensi: ['HOTS C4', 'Literasi'],
+        soal: 'Seorang siswa ingin mengubah program Python `if x > 75: print("Lulus")` menjadi bahasa Java. Manakah konversi struktur sintaks Java yang BENAR tanpa menimbulkan error kompilasi?',
+        pilihan: [
+          '`if x > 75: System.out.println("Lulus")`',
+          '`if (x > 75) { System.out.println("Lulus"); }`',
+          '`if (x > 75) printf("Lulus");`',
+          '`if x > 75 then System.out.println("Lulus");`',
+          '`IF (x > 75) { print("Lulus") }`'
+        ],
+        kunci: 1,
+        feedbackSalah: 'Di Java, kondisi `if` wajib diapit tanda kurung `(...)`, blok isi diapit `{ ... }`, perintah cetak memakai `System.out.println(...)`, dan setiap pernyataan ditutup titik koma `;`.',
+        pembahasan: 'Analisis C4 perbandingan sintaks: Python memakai titik dua dan indentasi, sedangkan Java mewajibkan tanda kurung kondisi `if (x > 75)`, kurung kurawal blok `{ ... }`, metode `System.out.println()`, serta titik koma `;` di akhir pernyataan.'
       }
     ]
   },
@@ -381,6 +647,40 @@ export const MATERI_LIST: MateriItem[] = [
       '(b) Mengidentifikasi dan memperbaiki Kesalahan Logika (Logic Error).',
       '(c) Mengidentifikasi dan mengatasi Kesalahan Saat Berjalan (Runtime Error).'
     ],
+    pemantik: {
+      konteks: 'Pernahkah saat mengunggah tugas atau membuka aplikasi kasir, aplikasi tiba-tiba menutup paksa atau menampilkan diskon harga yang justru lebih mahal dari harga asli?',
+      pertanyaan: 'Mengapa sebuah program tetap bisa berjalan normal tanpa pesan error merah di layar, namun diam-diam menghasilkan perhitungan yang keliru?',
+      petunjukBerpikir: 'Bedakan error yang ditolak compiler sejak awal (Syntax Error), error yang meledak di tengah eksekusi (Runtime Error), dan error tersembunyi pada rumus/alur (Logic Error).'
+    },
+    penerapanNyata: [
+      'Salah eja alamat pengiriman sehingga kurir menolak paket sejak di loket (analog Syntax Error).',
+      'Mobil mogok di tengah jalan karena kehabisan bahan bakar atau jalan buntu (analog Runtime Error).',
+      'Kurir mengantar paket dengan lancar tanpa hambatan, tetapi salah alamat rumah tujuan (analog Logic Error).'
+    ],
+    penerapanPemrograman: [
+      'Membaca nomor baris dan tipe pesan error (Traceback) pada konsol Python/C/Java.',
+      'Menyisipkan `print()` debugging untuk melacak perubahan nilai variabel di setiap iterasi.',
+      'Memasang breakpoint pada debugger (misal di OnlineGDB atau VS Code) sebelum merilis aplikasi.'
+    ],
+    rangkumanPoin: [
+      'Syntax Error: pelanggaran tata bahasa kode (typo `pint()`, lupa `;` di C/Java, lupa `:` di Python), ditolak sebelum jalan.',
+      'Logic Error: kode lolos tanpa pesan error, tetapi rumus atau kondisi salah sehingga output keliru.',
+      'Runtime Error: program berhenti mendadak saat eksekusi berjalan (contoh `ZeroDivisionError` atau `TypeError str + int`).',
+      '4 teknik debugging efektif: baca traceback error, print debugging, gunakan debugger/breakpoint, dan code tracing manual.'
+    ],
+    conceptCheck: {
+      id: 'cc-2.6',
+      pertanyaan: 'Manakah dari ketiga jenis kesalahan kode berikut yang biasanya paling sulit dideteksi karena compiler TIDAK memunculkan pesan peringatan apa pun?',
+      pilihan: [
+        'Syntax Error (misal lupa titik koma)',
+        'Logic Error (misal salah menulis operator + menjadi -)',
+        'Runtime Error (misal pembagian dengan nol)',
+        'IndentationError di Python'
+      ],
+      kunci: 1,
+      umpanBalikBenar: 'Tepat sekali! Pada Logic Error, tata bahasa kode benar 100%, jadi mesin menjalankannya tanpa keluhan. Hanya pengujian kasus uji (test case) dan code tracing yang dapat membongkarnya.',
+      umpanBalikSalah: 'Syntax Error dan Runtime Error langsung memunculkan pesan error merah lengkap dengan nomor barisnya. Sebaliknya, Logic Error diam-diam berjalan mulus tetapi menghasilkan nilai salah!'
+    },
     materiContent: {
       ringkasan: 'Debugging adalah proses mencari, menemukan, menganalisis, dan memperbaiki kesalahan (bug) dalam program agar berjalan sesuai rancangan. Kesalahan dalam koding adalah bagian alami dari proses belajar (learning from errors).',
       subSections: [
@@ -401,7 +701,9 @@ export const MATERI_LIST: MateriItem[] = [
     latihanSoal: [
       {
         id: 1,
-        soal: 'Seorang siswa membuat program rata-rata nilai tiga ulangan harian. Saat dijalankan dengan nilai 80, 90, dan 70, program menampilkan angka 200 bukan 80. Setelah dicek rumusnya tertulis:\n`rata_rata = nilai1 + nilai2 + nilai3 / 3`\nJenis kesalahan yang terjadi pada program tersebut adalah...',
+        level: 'Dasar',
+        kompetensi: ['Numerasi', 'HOTS C4'],
+        soal: 'Seorang siswa membuat program rata-rata nilai tiga ulangan harian. Saat dijalankan dengan nilai 80, 90, dan 70, program menampilkan angka 193.3 bukan 80. Setelah dicek rumusnya tertulis:\n`rata_rata = nilai1 + nilai2 + nilai3 / 3`\nJenis kesalahan yang terjadi pada program tersebut adalah...',
         pilihan: [
           'Syntax Error',
           'Runtime Error',
@@ -410,10 +712,13 @@ export const MATERI_LIST: MateriItem[] = [
           'Hardware Error'
         ],
         kunci: 2,
+        feedbackSalah: 'Program ini tidak crash dan tidak ditolak Python—ia tetap menghasilkan angka (193.3), tetapi angkanya salah akibat tidak adanya tanda kurung `(nilai1 + nilai2 + nilai3) / 3`.',
         pembahasan: 'Program berjalan tanpa crash, namun hasilnya salah akibat ketiadaan tanda kurung. Operator pembagian (/) memiliki derajat prioritas lebih tinggi daripada penjumlahan (+), sehingga hanya nilai3 yang dibagi 3: 80 + 90 + (70/3) = 193.3. Penulisan yang benar adalah (nilai1 + nilai2 + nilai3) / 3. Ini merupakan contoh klasik Logic Error.'
       },
       {
         id: 2,
+        level: 'Menengah',
+        kompetensi: ['Literasi', 'HOTS C4'],
         soal: 'Ketika menjalankan kode Python:\n`nilai = input("Masukkan nilai: ")`\n`if nilai >= 75:`\nProgram berhenti dan memunculkan pesan:\n`TypeError: \'>=\' not supported between instances of \'str\' and \'int\'`\nLangkah perbaikan yang paling tepat adalah...',
         pilihan: [
           'Mengubah tanda >= menjadi ==',
@@ -423,7 +728,24 @@ export const MATERI_LIST: MateriItem[] = [
           'Memindahkan input ke dalam fungsi main'
         ],
         kunci: 1,
+        feedbackSalah: 'Baca pesan traceback: `not supported between instances of \'str\' and \'int\'`. Artinya `nilai` bertipe `str` (string) sementara 75 bertipe `int` (integer).',
         pembahasan: 'Fungsi input() di Python selalu mengembalikan tipe data String. Membandingkan String dengan Integer 75 menggunakan operator >= akan memicu TypeError. Oleh karena itu variabel nilai harus dikonversi ke Integer menggunakan int().'
+      },
+      {
+        id: 3,
+        level: 'Lanjut',
+        kompetensi: ['HOTS C5', 'HOTS C6', 'Numerasi'],
+        soal: 'Perhatikan program diskon berikut:\n```python\nbelanja = 150000\ndiskon = 0\nif belanja >= 50000:\n    diskon = 0.05\nelif belanja >= 100000:\n    diskon = 0.15\ntotal = belanja - (belanja * diskon)\nprint(total)\n```\nSaat diuji dengan `belanja = 150000`, seharusnya diskonnya 15% (bayar 127.500), tetapi program malah memberi diskon 5% (bayar 142.500). Perbaikan logika mana yang paling tepat?',
+        pilihan: [
+          'Mengubah `print(total)` menjadi `printf(total)`',
+          'Membalik urutan pengecekan kondisi: cek syarat tertinggi (`if belanja >= 100000:`) terlebih dahulu sebelum `elif belanja >= 50000:`',
+          'Menghapus variabel `diskon = 0` di awal program',
+          'Menambahkan titik koma di setiap baris',
+          'Mengganti tanda `>=` menjadi `<`'
+        ],
+        kunci: 1,
+        feedbackSalah: 'Telusuri eksekusinya! Angka 150.000 dicek pertama pada `belanja >= 50000`. Karena langsung bernilai True, blok `elif belanja >= 100000` di bawahnya dilewati begitu saja!',
+        pembahasan: 'Evaluasi & Penciptaan solusi (C5–C6): Ini adalah Logic Error pada urutan cabang `if-elif`. Karena 150.000 sudah memenuhi syarat pertama `>= 50000`, cabang `elif >= 100000` tidak pernah tersentuh. Solusinya adalah mengurutkan syarat dari batas terbesar (`>= 100000`) ke terkecil.'
       }
     ]
   }
